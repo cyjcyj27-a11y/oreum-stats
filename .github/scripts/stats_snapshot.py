@@ -39,7 +39,7 @@ def keys_from_html():
     if os.path.exists(local):
         html = open(local, encoding="utf-8").read()
     else:   # 칸 이름은 사이트에 올라가 있는 지표 페이지에서 읽는다
-        req = urllib.request.Request("https://oreumgames.com/stats.html?t=%d" % int(time.time()), headers={"User-Agent": "oreum-stats-snapshot/1.0"})
+        req = urllib.request.Request("https://oreumgames.com/stats?t=%d" % int(time.time()), headers={"User-Agent": "oreum-stats-snapshot/1.0"})
         with urllib.request.urlopen(req, timeout=20) as r:
             html = r.read().decode("utf-8")
     m = re.search(r"var keys = \[(.*?)\];", html, re.S)
